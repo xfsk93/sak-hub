@@ -6,21 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0f3d2e" />
     <title>SAK Operations Hub</title>
-    <script type="module" crossorigin src="/sak-hub/pr-38/assets/index-ClqzmgXj.js"></script>
+    <script type="module" crossorigin src="/sak-hub/pr-38/assets/index-BN9igcex.js"></script>
     <link rel="stylesheet" crossorigin href="/sak-hub/pr-38/assets/index-DqwP8vCa.css">
   <link rel="manifest" href="/sak-hub/pr-38/manifest.webmanifest"></head>
   <body>
     <div id="root"></div>
     <script>
       // GitHub Pages test site (ARCH-013): its 404.html sends a deep link here as ?__p=<path>;
-      // put the real path back before the router starts. Same-origin paths only.
+      // put the real path back before the router starts. Only paths inside this app are taken.
       (function () {
-        var q = new URLSearchParams(location.search), p = q.get('__p')
-        if (p === null) return
-        q.delete('__p')
-        if (p.charAt(0) !== '/' || p.charAt(1) === '/') p = '/'
-        var rest = q.toString()
-        history.replaceState(null, '', p + (rest ? '?' + rest : '') + location.hash)
+        var base = '/sak-hub/pr-38/', search = location.search
+        var m = /[?&]__p=([^&]*)/.exec(search)
+        if (!m) return
+        var p = decodeURIComponent(m[1])
+        if (p.indexOf(base) !== 0 && p + '/' !== base) p = base
+        var rest = search.replace(m[0], '').replace(/^&/, '?')
+        try { history.replaceState(null, '', p + rest + location.hash) } catch (e) { /* stay on the app root */ }
       })()
     </script>
   </body>
