@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>SAK Operations Hub</title>
+<script>
+  var l = location, m = l.pathname.match(/^\/sak-hub\/(pr-\d+)\//)
+  var app = '/sak-hub/' + (m ? m[1] + '/' : '')
+  l.replace(app + '?__p=' + encodeURIComponent(l.pathname) + (l.search ? '&' + l.search.slice(1) : '') + l.hash)
+</script>
