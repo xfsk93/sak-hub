@@ -13,14 +13,15 @@
     <div id="root"></div>
     <script>
       // GitHub Pages test site (ARCH-013): its 404.html sends a deep link here as ?__p=<path>;
-      // put the real path back before the router starts. Same-origin paths only.
+      // put the real path back before the router starts. Only paths inside this app are taken.
       (function () {
-        var q = new URLSearchParams(location.search), p = q.get('__p')
-        if (p === null) return
-        q.delete('__p')
-        if (p.charAt(0) !== '/' || p.charAt(1) === '/') p = '/'
-        var rest = q.toString()
-        history.replaceState(null, '', p + (rest ? '?' + rest : '') + location.hash)
+        var base = '/sak-hub/', search = location.search
+        var m = /[?&]__p=([^&]*)/.exec(search)
+        if (!m) return
+        var p = decodeURIComponent(m[1])
+        if (p.indexOf(base) !== 0 && p + '/' !== base) p = base
+        var rest = search.replace(m[0], '').replace(/^&/, '?')
+        try { history.replaceState(null, '', p + rest + location.hash) } catch (e) { /* stay on the app root */ }
       })()
     </script>
   </body>

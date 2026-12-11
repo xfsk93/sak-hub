@@ -2,5 +2,7 @@
 <script>
   var l = location, m = l.pathname.match(/^\/sak-hub\/(pr-\d+)\//)
   var app = '/sak-hub/' + (m ? m[1] + '/' : '')
-  l.replace(app + '?__p=' + encodeURIComponent(l.pathname) + (l.search ? '&' + l.search.slice(1) : '') + l.hash)
+  // Already sent back once and still not found: the app (e.g. an old preview) is not here.
+  if (/[?&]__p=/.test(l.search)) document.write('<p style="font:16px system-ui;margin:2em">Not found. <a href="/sak-hub/">SAK Operations Hub</a></p>')
+  else l.replace(app + '?__p=' + encodeURIComponent(l.pathname) + (l.search ? '&' + l.search.slice(1) : '') + l.hash)
 </script>
